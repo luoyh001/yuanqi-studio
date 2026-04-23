@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>元气笨蛋工作室 - 独立游戏开发厂商</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF4A88',    // logo粉色
+                        secondary: '#FFD56D',  // logo黄色
+                        dark: '#2A2A2A',       // 深灰（正文）
+                        light: '#FFF9E8',      // 浅黄背景
+                        neutral: '#F5F5F5',    // 中性灰（分隔区）
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+                        display: ['Ma Shan Zheng', 'cursive', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'fade-in-delay': 'fadeIn 0.8s ease-out 0.2s forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0, transform: 'translateY(10px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow { text-shadow: 0 2px 8px rgba(255,74,136,0.4); }
+            .bg-gradient-game { 
+                background: linear-gradient(135deg, #FFF9E8 0%, #FFE066 100%); 
+            }
+            .backdrop-blur { backdrop-filter: blur(10px); }
+            .logo-shadow { box-shadow: 0 0 30px rgba(255,74,136,0.2); }
+            .section-divider {
+                height: 80px;
+                background: linear-gradient(90deg, transparent, rgba(255,74,136,0.1), transparent);
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-light text-dark font-sans overflow-x-hidden">
+
+<!-- 导航栏 -->
+<nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md py-4 shadow-md">
+    <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+        <!-- 品牌区 -->
+        <div class="flex items-center gap-3">
+            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ac6ed971c532494c8072542edc39e642.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260423102747606232FE92C8A384EFBC&rrcfp=8a172a1a&x-expires=1777516068&x-signature=8SztTPeG2f7BAfr%2FEfB8YzW%2B3iQ%3D" 
+                 alt="元气笨蛋工作室logo" 
+                 class="w-12 h-12 rounded-full object-cover">
+            <div>
+                <h1 class="font-bold text-xl md:text-2xl text-primary font-display">元气笨蛋工作室</h1>
+                <p class="text-xs text-dark/60 -mt-1">Independent Game Studio</p>
+            </div>
+        </div>
+        
+        <!-- 功能导航 -->
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#home" class="hover:text-primary transition-colors border-b-2 border-primary pb-1">首页</a>
+            <a href="#games" class="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1">游戏产品</a>
+            <a href="#studio" class="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1">工作室介绍</a>
+            <a href="#contact" class="hover:text-primary transition-colors border-b-2 border-transparent hover:border-primary pb-1">联系我们</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <button class="md:hidden text-primary text-xl" id="menuBtn">
+            <i class="fa fa-bars"></i>
+        </button>
+    </div>
+    
+    <!-- 移动端下拉菜单 -->
+    <div class="md:hidden hidden bg-white/95 backdrop-blur-md w-full absolute top-full left-0 shadow-lg py-4 px-4" id="mobileMenu">
+        <div class="flex flex-col gap-4 text-sm font-medium">
+            <a href="#home" class="hover:text-primary transition-colors py-2">首页</a>
+            <a href="#games" class="hover:text-primary transition-colors py-2">游戏产品</a>
+            <a href="#studio" class="hover:text-primary transition-colors py-2">工作室介绍</a>
+            <a href="#contact" class="hover:text-primary transition-colors py-2">联系我们</a>
+        </div>
+    </div>
+</nav>
+
+<!-- 英雄区 -->
+<header id="home" class="min-h-screen flex items-center justify-center px-4 pt-24 bg-gradient-game">
+    <div class="max-w-5xl w-full text-center">
+        <!-- 核心logo展示 -->
+        <div class="relative inline-block mb-8 animate-fade-in">
+            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ac6ed971c532494c8072542edc39e642.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260423102747606232FE92C8A384EFBC&rrcfp=8a172a1a&x-expires=1777516068&x-signature=8SztTPeG2f7BAfr%2FEfB8YzW%2B3iQ%3D" 
+                 alt="元气笨蛋工作室logo" 
+                 class="w-56 md:w-72 h-56 md:h-72 rounded-full logo-shadow animate-float">
+        </div>
+
+        <h1 class="text-[clamp(2.8rem,6vw,4rem)] font-bold text-primary text-shadow mb-6 animate-fade-in-delay font-display">
+            元气笨蛋工作室
+        </h1>
+        <p class="text-lg md:text-xl text-dark/80 max-w-2xl mx-auto mb-12 animate-fade-in-delay">
+            独立游戏开发 · 用心创作每一款作品
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay">
+            <a href="#games" class="bg-primary hover:bg-primary/90 text-white font-semibold px-10 py-4 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                <i class="fa fa-gamepad mr-2"></i> 查看游戏产品
+            </a>
+            <a href="#studio" class="bg-white/80 hover:bg-white text-dark font-semibold px-10 py-4 rounded-full transition-all border border-primary/20 hover:border-primary/40">
+                <i class="fa fa-info-circle mr-2"></i> 了解工作室
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 分隔区 -->
+<div class="section-divider"></div>
+
+<!-- 游戏产品区 -->
+<section id="games" class="py-20 px-4 md:px-8 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3 text-primary">游戏产品</h2>
+            <div class="w-20 h-1.5 bg-primary mx-auto rounded-full mb-4"></div>
+            <p class="text-dark/70 max-w-2xl mx-auto">专注打造轻松治愈的独立游戏</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 产品卡片1 -->
+            <div class="bg-neutral rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                <div class="h-48 bg-gradient-to-r from-primary/20 to-secondary/20 flex items-center justify-center">
+                    <i class="fa fa-book text-6xl text-primary/70"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xl font-bold text-dark">仙途无疆</h3>
+                        <span class="bg-secondary/80 text-dark text-xs font-medium px-3 py-1 rounded-full">开发中</span>
+                    </div>
+                    <p class="text-dark/70 text-sm mb-4">文字修仙沙盒 · 高自由度 · 轻松养成</p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">沙盒</span>
+                        <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">修仙</span>
+                        <span class="bg-primary/10 text-primary text-xs px-2 py-1 rounded">文字</span>
+                    </div>
+                    <a href="#" class="text-primary font-medium text-sm hover:underline flex items-center">
+                        了解详情 <i class="fa fa-arrow-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 分隔区 -->
+<div class="section-divider"></div>
+
+<!-- 工作室介绍 -->
+<section id="studio" class="py-20 px-4 md:px-8 bg-gradient-game/50">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3 text-primary">工作室介绍</h2>
+            <div class="w-20 h-1.5 bg-primary mx-auto rounded-full mb-4"></div>
+            <p class="text-dark/70 max-w-2xl mx-auto">关于元气笨蛋工作室</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto bg-white/90 backdrop-blur rounded-2xl p-8 shadow-xl text-center">
+            <h3 class="text-2xl font-bold text-primary mb-6 font-display">我们的初心</h3>
+            <p class="text-dark/80 leading-relaxed">
+                元气笨蛋工作室是由独立游戏开发者创立的个人游戏厂商，始于对游戏纯粹的热爱与执着。<br>
+                专注于打造有温度、有灵魂的独立游戏，希望通过轻松治愈的游戏体验，给玩家带来元气满满的快乐。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 分隔区 -->
+<div class="section-divider"></div>
+
+<!-- 联系我们 -->
+<section id="contact" class="py-20 px-4 md:px-8 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3 text-primary">联系我们</h2>
+            <div class="w-20 h-1.5 bg-primary mx-auto rounded-full mb-4"></div>
+            <p class="text-dark/70 max-w-2xl mx-auto">商务合作、玩家反馈，欢迎联系</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto bg-neutral rounded-2xl p-8 shadow-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 左侧：联系方式 -->
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-6">联系方式</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-dark">邮箱</h4>
+                                <p class="text-dark/70 text-sm">1617568991@qq.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：留言表单 -->
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-6">留言反馈</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-dark/80 mb-1" for="name">姓名/昵称</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-primary transition-colors" placeholder="请输入您的称呼">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-dark/80 mb-1" for="email">联系邮箱</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-primary transition-colors" placeholder="请输入您的邮箱">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-dark/80 mb-1" for="message">留言内容</label>
+                            <textarea id="message" rows="3" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:border-primary transition-colors resize-none" placeholder="请输入您想反馈的内容"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2 rounded-lg transition-colors">
+                            提交留言
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="bg-dark text-white py-12 px-4 md:px-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <!-- 品牌区 -->
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/ac6ed971c532494c8072542edc39e642.png~tplv-a9rns2rl98-24:720:720.png?lk3s=8e244e95&rcl=20260423102747606232FE92C8A384EFBC&rrcfp=8a172a1a&x-expires=1777516068&x-signature=8SztTPeG2f7BAfr%2FEfB8YzW%2B3iQ%3D" 
+                         alt="元气笨蛋工作室logo" 
+                         class="w-10 h-10 rounded-full object-cover">
+                    <span class="font-bold text-xl font-display">元气笨蛋工作室</span>
+                </div>
+                <p class="text-white/60 text-sm">用心打造有温度的独立游戏</p>
+            </div>
+
+            <!-- 快速导航 -->
+            <div>
+                <h4 class="font-bold text-lg mb-4">快速导航</h4>
+                <ul class="space-y-2 text-white/60 text-sm">
+                    <li><a href="#home" class="hover:text-white transition-colors">首页</a></li>
+                    <li><a href="#games" class="hover:text-white transition-colors">游戏产品</a></li>
+                    <li><a href="#studio" class="hover:text-white transition-colors">工作室介绍</a></li>
+                    <li><a href="#contact" class="hover:text-white transition-colors">联系我们</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 版权信息 -->
+        <div class="pt-8 border-t border-white/10 text-center text-white/60 text-sm">
+            <p>© 2026 元气笨蛋工作室 版权所有</p>
+        </div>
+    </div>
+</footer>
+
+<!-- 回到顶部按钮 -->
+<button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50">
+    <i class="fa fa-arrow-up"></i>
+</button>
+
+<!-- 交互脚本 -->
+<script>
+    // 移动端菜单切换
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+            ? '<i class="fa fa-bars"></i>' 
+            : '<i class="fa fa-times"></i>';
+    });
+
+    // 导航栏滚动效果
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('py-2');
+            nav.classList.remove('py-4');
+            nav.classList.add('shadow-lg');
+        } else {
+            nav.classList.add('py-4');
+            nav.classList.remove('py-2');
+            nav.classList.remove('shadow-lg');
+        }
+
+        // 回到顶部按钮显示/隐藏
+        const backToTop = document.getElementById('backToTop');
+        if (window.scrollY > 300) {
+            backToTop.classList.remove('opacity-0', 'invisible');
+            backToTop.classList.add('opacity-100', 'visible');
+        } else {
+            backToTop.classList.add('opacity-0', 'invisible');
+            backToTop.classList.remove('opacity-100', 'visible');
+        }
+    });
+
+    // 回到顶部功能
+    document.getElementById('backToTop').addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // 表单提交处理
+    document.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('留言提交成功！我们会尽快回复您~');
+        e.target.reset();
+    });
+</script>
+
+</body>
+</html>
